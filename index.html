@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pintu wkwk ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght=0,700;1,400&family=Poppins:wght=300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Efek Parallax/Gradient bergerak mewah */
+        .bg-magic {
+            background: linear-gradient(-45deg, #090514, #180828, #2a081c, #020205);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        /* Efek Animasi Kustom */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        /* Denyut Cahaya Sketsa - Dipisahkan dari transform utama agar sketsa tidak tergeser dari tengah */
+        @keyframes pulse-glow {
+            0%, 100% { filter: drop-shadow(0 0 12px rgba(244,63,94,0.7)); opacity: 0.8; transform: scale(1); }
+            50% { filter: drop-shadow(0 0 30px rgba(244,63,94,1.2)); opacity: 1; transform: scale(1.05); }
+        }
+        .sketch-face-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        /* Lidah Lukisan Bergoyang Cepat */
+        @keyframes sketchTongue {
+            0%, 100% { transform: rotate(-8deg) scaleY(1); }
+            50% { transform: rotate(8deg) scaleY(1.2); }
+        }
+        .animate-sketch-tongue {
+            animation: sketchTongue 0.35s ease-in-out infinite;
+            transform-origin: 50px 65px;
+        }
+        /* Animasi Lidah Menjulur Wajah Kartu Utama */
+        @keyframes tongueWiggle {
+            0%, 100% { transform: rotate(-12deg) scaleY(1); }
+            50% { transform: rotate(12deg) scaleY(1.25); }
+        }
+        .animate-tongue {
+            animation: tongueWiggle 0.3s ease-in-out infinite;
+            transform-origin: 50% 10%;
+            transform-box: fill-box;
+        }
+        
+        /* Animasi Kobaran & Flickering Api Lilin yang Realistik */
+        @keyframes flameFlicker {
+            0%, 100% { 
+                transform: scale(1) rotate(-1.5deg); 
+                filter: drop-shadow(0 0 8px #f59e0b) drop-shadow(0 0 20px #ef4444); 
+            }
+            20% { 
+                transform: scale(0.92, 1.15) rotate(1.5deg); 
+                filter: drop-shadow(0 0 12px #f59e0b) drop-shadow(0 0 24px #f97316); 
+            }
+            40% { 
+                transform: scale(1.15, 0.92) rotate(-2.5deg); 
+                filter: drop-shadow(0 0 10px #f59e0b); 
+            }
+            60% { 
+                transform: scale(0.95, 1.08) rotate(2deg); 
+                filter: drop-shadow(0 0 18px #ca8a04); 
+            }
+            80% { 
+                transform: scale(1.08, 0.93) rotate(-0.5deg); 
+                filter: drop-shadow(0 0 14px #ef4444); 
+            }
+        }
+        .animate-flame {
+            animation: flameFlicker 0.55s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+    </style>
+</head>
+<body class="bg-magic min-h-screen text-white flex flex-col justify-between selection:bg-rose-500 selection:text-white">
+
+    <!-- Canvas Utama untuk Efek Kembang Api & Konfeti -->
+    <canvas id="effectsCanvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-50"></canvas>
+
+    <!-- Pemutar Audio Tersembunyi -->
+    <audio id="bgMusic" loop class="hidden"></audio>
+    <!-- Slot Audio Kekalahan MP3 (Pengguna tinggal menyediakan file kalah.mp3) -->
+    <audio id="gameOverMusic" src="kalah.mp3" class="hidden"></audio>
+
+    <!-- Header -->
+    <header class="w-full p-4 flex justify-between items-center z-40 relative">
+        <div class="flex items-center gap-2">
+            <span class="text-2xl animate-pulse">✨</span>
+            <span class="font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-rose-300 to-yellow-300 drop-shadow-sm text-lg font-serif italic">by Alfi baik</span>
+        </div>
+        <button id="musicToggleBtn" onclick="toggleMusic()" class="hidden bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 px-4 py-2 rounded-full text-xs md:text-sm items-center gap-2 transition duration-300">
+            <span id="musicIcon">🎵</span> <span id="musicText">Putar Musik</span>
+        </button>
+    </header>
+
+    <!-- ================= KONTEN UTAMA ================= -->
+    <main class="flex-grow flex items-center justify-center p-4 z-10 relative">
+
+        <!-- FASE 1: RIDDLE (TEBAK-TEBAKAN) -->
+        <div id="phase1" class="max-w-md w-full bg-white/5 backdrop-blur-xl border border-white/10 p-6 md:p-8 rounded-3xl text-center shadow-2xl transition-all duration-500 transform scale-100">
+            <div class="w-20 h-20 bg-rose-500/20 text-rose-400 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl animate-bounce">❓</div>
+            <h1 class="text-2xl md:text-3xl font-serif font-bold mb-1">pintu wkwk</h1>
+            <!-- Kalimat instruksi tambahan sesuai permintaan -->
+            <p class="text-xs text-rose-300/80 mb-5 italic">tebak teka-teki dibawah ini untuk membuka pintu</p>
+            
+            <!-- Pertanyaan Tebak-tebakan -->
+            <div class="p-4 bg-black/30 rounded-2xl border border-white/10 mb-4">
+                <p id="riddleQuestionDisplay" class="text-yellow-200 font-semibold text-sm md:text-base leading-relaxed">
+                    Binatang apa yang paling nggak sopan? 🤔
+                </p>
+            </div>
+            
+            <p id="riddleClueDisplay" class="text-xs text-rose-300 font-medium mb-6 leading-relaxed">
+                Petunjuk: Suka nongkrong di atas kepala orang tanpa permisi!
+            </p>
+            
+            <div class="space-y-4">
+                <input type="text" id="passcodeField" placeholder="Ketik jawaban kamu di sini..." class="w-full bg-black/40 border border-white/20 rounded-2xl px-4 py-3 text-center text-base tracking-wider focus:outline-none focus:border-rose-500 transition duration-300 text-white placeholder-gray-500">
+                
+                <button onclick="checkPasscode()" class="w-full bg-gradient-to-r from-rose-500 to-purple-600 hover:from-rose-600 hover:to-purple-700 font-semibold py-3 rounded-2xl shadow-lg hover:shadow-rose-500/20 transition-all duration-300 transform active:scale-95">
+                    Kirim Jawaban 🚪
+                </button>
+            </div>
+            <div id="funnyResponse" class="mt-4 text-sm text-yellow-300 font-medium min-h-[24px] transition-all duration-300 opacity-0"></div>
+        </div>
+
+        <!-- FASE 2: GAME ALIEN AGRESIF (CEPAT & MENYERANG!) -->
+        <div id="phase2" class="hidden max-w-lg w-full bg-white/5 backdrop-blur-xl border border-white/10 p-5 rounded-3xl text-center shadow-2xl transition-all duration-500 transform scale-95 opacity-0">
+            <div class="flex justify-between items-center mb-2 px-1">
+                <span class="text-xs bg-rose-500/20 text-rose-300 px-3 py-1 rounded-full font-semibold">Tantangan Kelayakan Alfi 🚀</span>
+                <div id="gameLives" class="text-rose-400 font-bold text-sm tracking-wider">❤️❤️❤️</div>
+            </div>
+            <h2 class="text-xl font-bold mb-1">Alien Invader: Basmi Alien! 👽</h2>
+            <p class="text-xs text-gray-300 mb-3">Awas, serangan alien lebih cepat & gesit! Dapatkan <span class="text-yellow-300 font-bold" id="uiTargetScore">15 Poin</span>!</p>
+            
+            <!-- Game Area -->
+            <div id="gameBoundary" class="relative w-full h-80 bg-black/60 rounded-2xl overflow-hidden border border-white/10 transition-all duration-300">
+                <!-- Score Display -->
+                <div id="gameScoreDisplay" class="absolute top-2 left-2 bg-purple-600 text-[10px] font-bold px-2.5 py-1 rounded-md z-20">
+                    SKOR: 0 / 15
+                </div>
+
+                <!-- Internal Game Canvas -->
+                <canvas id="gameCanvas" class="absolute inset-0 w-full h-full"></canvas>
+                
+                <!-- Game Over/Start Overlay -->
+                <div id="gameOverlay" class="absolute inset-0 bg-black/90 flex flex-col justify-center items-center z-30 p-4">
+                    <p id="gameStatusText" class="text-xs md:text-sm text-gray-300 mb-4 text-center max-w-xs">Gunakan mouse atau seret jarimu di layar untuk menggeser jet tempurmu! Tembakan otomatis.</p>
+                    <button id="gameStartBtn" onclick="startGame()" class="bg-yellow-400 hover:bg-yellow-500 text-black font-bold px-6 py-2.5 rounded-full shadow-lg transition duration-300 transform hover:scale-105 active:scale-95 text-xs md:text-sm">
+                        Mulai Tembak 🎮
+                    </button>
+                </div>
+            </div>
+            <p class="text-[9px] text-gray-400 mt-2">Hati-hati! Jika alien menyentuh kapal atau lolos ke bawah, Anda kehilangan 1 nyawa!</p>
+        </div>
+
+        <!-- FASE 3: LUKISAN CAHAYA & KEMBANG API -->
+        <div id="phase3" class="hidden fixed inset-0 bg-black z-50 flex flex-col justify-center items-center p-6 transition-all duration-1000 opacity-0">
+            
+            <!-- SKETSA LUKISAN WAJAH NEON (Tepat berada di tengah-tengah layar) -->
+            <div id="sketchFaceContainer" class="hidden absolute top-1/2 left-1/2 z-40 pointer-events-none transition-all duration-1000 opacity-0" style="transform: translate(-50%, -50%) scale(0.75);">
+                <svg class="w-64 h-64 sketch-face-glow" viewBox="0 0 100 100">
+                    <!-- Sketsa Kepala artistik glowing -->
+                    <path d="M50,5 C75,5 95,25 95,50 C95,75 75,95 50,95 C25,95 5,75 5,50 C5,25 25,5 50,5" fill="none" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="3,3" />
+                    <!-- Mata Kiri Jahil melengkung -->
+                    <path d="M28,40 Q38,30 44,40" fill="none" stroke="#fb7185" stroke-width="3" stroke-linecap="round" />
+                    <!-- Mata Kanan Melotot -->
+                    <circle cx="70" cy="40" r="8" fill="none" stroke="#fb7185" stroke-width="2.5" />
+                    <circle cx="70" cy="40" r="3" fill="#fb7185" />
+                    <!-- Mulut Tertawa Gembira -->
+                    <path d="M28,58 Q50,82 72,58" fill="none" stroke="#fb7185" stroke-width="3.5" stroke-linecap="round" />
+                    <!-- Lidah Lukisan Neon Pink -->
+                    <g class="animate-sketch-tongue">
+                        <path d="M42,65 C42,88 58,88 58,65 Z" fill="rgba(244,63,94,0.4)" stroke="#f43f5e" stroke-width="2" />
+                        <line x1="50" y1="65" x2="50" y2="78" stroke="#f43f5e" stroke-width="2" />
+                    </g>
+                </svg>
+            </div>
+
+            <div id="darkTriggerContainer" class="absolute inset-0 flex flex-col justify-center items-center z-50 p-4 text-center">
+                <p class="text-gray-400 text-sm mb-6 tracking-widest uppercase animate-pulse">Kegelapan Melahirkan Cahaya Terindah...</p>
+                <button onclick="launchShow()" class="bg-gradient-to-r from-rose-500 to-purple-600 text-white font-bold px-8 py-4 rounded-full text-sm tracking-wider shadow-lg transform hover:scale-105 transition-all duration-300">
+                    Nyalakan Keajaiban ✨
+                </button>
+            </div>
+
+            <!-- Teks Manis Romantis -->
+            <div id="loveMessageContainer" class="hidden max-w-lg w-full text-center z-50 transition-all duration-1000 transform scale-95 opacity-0">
+                <div id="typedRomanticText" class="font-serif italic text-xl md:text-2xl text-transparent bg-clip-text bg-gradient-to-r from-pink-300 via-rose-200 to-yellow-100 leading-relaxed font-semibold min-h-[120px]"></div>
+                <button id="goToMainPanelBtn" onclick="transitionToMainPanel()" class="hidden mt-10 mx-auto bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-6 py-2.5 rounded-full text-xs transition duration-300">
+                    BUKA UCAPAN & KUE ✉️
+                </button>
+            </div>
+        </div>
+
+        <!-- FASE 4: PANEL UTAMA -->
+        <div id="phase4" class="hidden max-w-2xl w-full space-y-6 md:space-y-8 transition-all duration-700 transform translate-y-10 opacity-0 pb-12">
+            
+            <!-- SURAT UCAPAN MEWAH & DEKORATIF -->
+            <div class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl overflow-hidden shadow-2xl relative p-6 md:p-10 text-center">
+                <div class="h-3 bg-gradient-to-r from-pink-500 via-rose-500 to-yellow-400 w-full absolute top-0 left-0 right-0"></div>
+                
+                <!-- ANIMASI WAJAH INTERAKTIF DENGAN LIDAH MENJULUR -->
+                <div class="flex justify-center mb-6 mt-4">
+                    <svg class="w-32 h-32 animate-float" viewBox="0 0 100 100" style="filter: drop-shadow(0 8px 15px rgba(250,204,21,0.25));">
+                        <circle cx="50" cy="50" r="45" fill="#facc15" stroke="#ca8a04" stroke-width="2.5" />
+                        <path d="M 28,42 Q 35,31 42,42" stroke="#1e1b4b" stroke-width="4.5" stroke-linecap="round" fill="none" />
+                        <circle cx="68" cy="40" r="7" fill="#1e1b4b" />
+                        <circle cx="65.5" cy="37.5" r="2.5" fill="#ffffff" />
+                        <path d="M 32,56 Q 50,75 68,56" stroke="#1e1b4b" stroke-width="4" stroke-linecap="round" fill="none" />
+                        <g class="animate-tongue">
+                            <path d="M 40,61 C 40,82 60,82 60,61 Z" fill="#f43f5e" stroke="#1e1b4b" stroke-width="2" />
+                            <line x1="50" y1="61" x2="50" y2="73" stroke="#be123c" stroke-width="2.5" stroke-linecap="round" />
+                        </g>
+                    </svg>
+                </div>
+
+                <h1 id="displayTitle" class="text-3xl md:text-5xl font-serif font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-yellow-200 to-purple-300 mb-4">
+                    Selamat Hari Senin 🤪
+                </h1>
+                <div class="w-24 h-1 bg-gradient-to-r from-pink-500 to-purple-500 mx-auto mb-6 rounded-full"></div>
+                <div class="prose prose-invert mx-auto text-gray-200 text-sm md:text-base leading-relaxed" id="displayMessage">
+                    Semoga harimu Senin terus yaaa! 😜🤪😜🤡
+                </div>
+            </div>
+
+            <!-- KUE ULANG TAHUN STRUKTUR BARU YANG SANGAT DEKORATIF -->
+            <div class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-6 md:p-8 shadow-2xl text-center relative overflow-hidden">
+                <h3 class="text-lg font-bold text-yellow-300 mb-4 flex items-center justify-center gap-2">
+                    🎂 <span>Tiup Lilin Kue Virtualmu!</span>
+                </h3>
+                
+                <div class="relative w-56 h-56 mx-auto flex items-end justify-center pb-6">
+                    <!-- Badan Utama Kue (Tingkat 2 Merah Muda Cerah) -->
+                    <div class="w-44 h-24 bg-gradient-to-b from-pink-500 to-pink-600 rounded-3xl relative shadow-[0_10px_20px_rgba(0,0,0,0.3)] flex flex-col justify-end overflow-visible border-b-4 border-pink-700">
+                        
+                        <!-- Lilin Bergaris Merah Putih & Api Terang Berkobar -->
+                        <div id="candle" class="absolute -top-12 left-1/2 transform -translate-x-1/2 flex flex-col items-center z-20">
+                            <!-- Api Bermotif Indah dengan Cahaya Realistis & Animasi Flicker -->
+                            <div id="candleFlame" class="w-5 h-8 bg-gradient-to-t from-blue-500 via-yellow-300 to-orange-500 rounded-full animate-flame origin-bottom transition duration-500"></div>
+                            <div class="w-0.5 h-2 bg-gray-700"></div>
+                            <!-- Batang Lilin Bermotif -->
+                            <div class="w-4 h-12 bg-gradient-to-b from-white to-gray-100 rounded-t-sm border-b border-pink-700 relative overflow-hidden shadow-inner">
+                                <div class="absolute inset-0 bg-repeat-y" style="background: repeating-linear-gradient(45deg, transparent, transparent 5px, #f43f5e 5px, #f43f5e 10px); opacity: 0.85;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Lapisan Krim Atas Meleleh Manis (Lelehan Strawberry) -->
+                        <div class="absolute top-0 left-0 right-0 h-5 bg-pink-300 rounded-t-3xl flex justify-around items-start overflow-visible">
+                            <span class="w-4 h-6 bg-pink-300 rounded-b-full shadow-md"></span>
+                            <span class="w-4 h-8 bg-pink-300 rounded-b-full shadow-md -mt-1"></span>
+                            <span class="w-4 h-5 bg-pink-300 rounded-b-full shadow-md"></span>
+                            <span class="w-4 h-7 bg-pink-300 rounded-b-full shadow-md"></span>
+                            <span class="w-4 h-4 bg-pink-300 rounded-b-full shadow-md"></span>
+                            <span class="w-4 h-8 bg-pink-300 rounded-b-full shadow-md"></span>
+                            <span class="w-4 h-5 bg-pink-300 rounded-b-full shadow-md"></span>
+                        </div>
+
+                        <!-- Ceri Merah Segar di Sisi Kiri & Kanan Kue -->
+                        <div class="absolute -top-3 left-6 w-5 h-5 bg-red-600 rounded-full shadow-md flex items-center justify-center">
+                            <div class="w-1.5 h-1.5 bg-red-400 rounded-full -mt-1 -ml-1"></div>
+                            <div class="absolute -top-2 left-3 w-1.5 h-4 border-l border-t border-green-500 rounded-tl-full"></div>
+                        </div>
+                        <div class="absolute -top-3 right-6 w-5 h-5 bg-red-600 rounded-full shadow-md flex items-center justify-center">
+                            <div class="w-1.5 h-1.5 bg-red-400 rounded-full -mt-1 -ml-1"></div>
+                            <div class="absolute -top-2 left-3 w-1.5 h-4 border-l border-t border-green-500 rounded-tl-full"></div>
+                        </div>
+
+                        <!-- Taburan Sprinkles Berwarna-warni pada Badan Kue -->
+                        <div class="absolute top-8 left-4 w-2 h-1 bg-yellow-300 rounded-full transform rotate-45"></div>
+                        <div class="absolute top-12 left-10 w-2 h-1 bg-blue-300 rounded-full transform -rotate-12"></div>
+                        <div class="absolute top-7 right-8 w-2 h-1 bg-purple-300 rounded-full transform rotate-12"></div>
+                        <div class="absolute top-14 right-14 w-2 h-1 bg-green-300 rounded-full transform -rotate-45"></div>
+                        <div class="absolute top-16 left-20 w-2 h-1 bg-rose-300 rounded-full transform rotate-90"></div>
+                        
+                        <!-- Label Kueh Keberuntungan Bercahaya -->
+                        <div class="z-10 py-1.5 px-3 bg-black/60 backdrop-blur-md rounded-full border border-white/20 shadow-lg mx-auto mb-4 hover:scale-105 transition-transform duration-300">
+                            <span id="cakeLabel" class="text-yellow-300 font-bold text-[10px] uppercase tracking-widest text-center">kueh keberuntungan</span>
+                        </div>
+                 
